@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Open property investment calculators for Dubai, with adjustable assumptions.">
+  <meta name="theme-color" content="#122624">
+  <title>DubaiPropKit — Property Investment Tools</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="./" class="brand" aria-label="DubaiPropKit home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Dubai<span>PropKit</span></a>
+      <span class="header-detail">Open-source · AED</span>
+    </div>
+  </header>
+  <main class="main">
+    <section class="intro">
+      <p class="eyebrow">DUBAI REAL ESTATE · INVESTMENT TOOLS</p>
+      <h1>Know your numbers.<br><span>Before you buy.</span></h1>
+      <p>Model acquisition costs, rental returns, financing and installment plans with your own assumptions.</p>
+    </section>
+    <nav class="tabs" role="tablist" aria-label="Calculator">
+      <button role="tab" aria-selected="true" aria-controls="deal" id="tab-deal" data-tab="deal">Investment analysis</button>
+      <button role="tab" aria-selected="false" aria-controls="finance" id="tab-finance" data-tab="finance">Mortgage</button>
+      <button role="tab" aria-selected="false" aria-controls="plan" id="tab-plan" data-tab="plan">Payment plan</button>
+    </nav>
+    <section id="deal" role="tabpanel" aria-labelledby="tab-deal">
+      <div class="workspace">
+        <form class="panel inputs" id="deal-form">
+          <div class="panel-heading"><h2>Investment assumptions</h2><button type="reset" class="text-button">Reset</button></div>
+          <fieldset><legend>Property & acquisition</legend>
+            <div class="fields">
+              <label class="wide">Purchase price <span class="input-wrap"><span>AED</span><input name="price" type="number" min="1" step="1" value="2500000" required></span></label>
+              <label>Registration fee <span class="input-wrap"><input name="registrationRate" type="number" min="0" max="100" step="0.01" value="4" required><span>%</span></span></label>
+              <label>Brokerage fee <span class="input-wrap"><input name="brokerageRate" type="number" min="0" max="100" step="0.01" value="2" required><span>%</span></span></label>
+              <label>Tax on brokerage <span class="input-wrap"><input name="brokerageTaxRate" type="number" min="0" max="100" step="0.01" value="5" required><span>%</span></span></label>
+              <label>Admin & other fees <span class="input-wrap"><span>AED</span><input name="adminFees" type="number" min="0" step="1" value="5000" required></span></label>
+            </div>
+          </fieldset>
+          <fieldset><legend>Annual rental performance</legend>
+            <div class="fields">
+              <label>Expected annual rent <span class="input-wrap"><span>AED</span><input name="annualRent" type="number" min="0" step="1" value="165000" required></span></label>
+              <label>Vacancy allowance <span class="input-wrap"><input name="vacancyRate" type="number" min="0" max="100" step="0.1" value="5" required><span>%</span></span></label>
+              <label>Service charges <span class="input-wrap"><span>AED</span><input name="serviceCharges" type="number" min="0" step="1" value="18000" required></span></label>
+              <label>Management <span class="input-wrap"><input name="managementRate" type="number" min="0" max="100" step="0.1" value="5" required><span>%</span></span></label>
+              <label>Maintenance & other <span class="input-wrap"><span>AED</span><input name="maintenance" type="number" min="0" step="1" value="4000" required></span></label>
+            </div>
+          </fieldset>
+          <fieldset><legend>Financing <span class="optional">optional</span></legend>
+            <div class="fields">
+              <label>Loan amount <span class="input-wrap"><span>AED</span><input name="loan" type="number" min="0" step="1" value="0" required></span></label>
+              <label>Annual interest <span class="input-wrap"><input name="annualRate" type="number" min="0" max="100" step="0.01" value="4.5" required><span>%</span></span></label>
+              <label>Term <span class="input-wrap"><input name="termYears" type="number" min="1" max="100" step="1" value="25" required><span>years</span></span></label>
+            </div>
+          </fieldset>
+          <p class="error" id="deal-error" role="alert"></p>
+        </form>
+        <div class="panel results" aria-live="polite" id="deal-results">
+          <div class="panel-heading"><h2>Investment snapshot</h2><button class="text-button" id="export-deal">Export CSV</button></div>
+          <div class="hero-result"><span>Annual net operating income</span><strong id="noi">—</strong><span id="noi-caption">After vacancy and operating costs</span></div>
+          <div class="metrics">
+            <div><span>Gross yield</span><strong id="grossYield">—</strong></div>
+            <div><span>Net yield on total cost</span><strong id="netYield">—</strong></div>
+            <div><span>Cash on cash return</span><strong id="cashOnCash">—</strong></div>
+            <div><span>Monthly cash flow</span><strong id="monthlyCashFlow">—</strong></div>
+          </div>
+          <div class="detail"><h3>Acquisition breakdown</h3><dl id="acquisition-detail"></dl></div>
+          <div class="detail"><h3>Annual cash flow</h3><dl id="cashflow-detail"></dl></div>
+        </div>
+      </div>
+    </section>
+    <section id="finance" role="tabpanel" aria-labelledby="tab-finance" hidden>
+      <div class="workspace">
+        <form class="panel inputs" id="finance-form">
+          <div class="panel-heading"><h2>Mortgage assumptions</h2><button type="reset" class="text-button">Reset</button></div>
+          <fieldset><legend>Loan details</legend><div class="fields">
+            <label class="wide">Property price<span class="input-wrap"><span>AED</span><input name="price" type="number" min="1" step="1" value="2500000" required></span></label>
+            <label>Down payment<span class="input-wrap"><input name="downRate" type="number" min="0" max="100" step="0.1" value="25" required><span>%</span></span></label>
+            <label>Annual interest<span class="input-wrap"><input name="annualRate" type="number" min="0" max="100" step="0.01" value="4.5" required><span>%</span></span></label>
+            <label>Term<span class="input-wrap"><input name="termYears" type="number" min="1" max="100" step="1" value="25" required><span>years</span></span></label>
+          </div></fieldset>
+          <p class="note">Illustrative fixed-rate amortization. Excludes lender fees, insurance, rate changes and affordability limits.</p>
+          <p class="error" id="finance-error" role="alert"></p>
+        </form>
+        <div class="panel results" aria-live="polite" id="finance-results">
+          <div class="panel-heading"><h2>Mortgage snapshot</h2></div>
+          <div class="hero-result"><span>Estimated monthly payment</span><strong id="mortgageMonthly">—</strong><span>Principal and interest</span></div>
+          <div class="bar" aria-label="Principal and interest share of loan repayment"><span id="principalBar"></span><span id="interestBar"></span></div>
+          <div class="bar-legend"><span><i></i> Principal</span><span><i></i> Interest</span></div>
+          <div class="detail"><h3>Loan breakdown</h3><dl id="mortgage-detail"></dl></div>
+        </div>
+      </div>
+    </section>
+    <section id="plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+      <div class="workspace">
+        <form class="panel inputs" id="plan-form">
+          <div class="panel-heading"><h2>Payment schedule</h2><button type="button" class="text-button" id="reset-plan">Reset</button></div>
+          <fieldset><legend>Property & installments</legend>
+            <label>Purchase price<span class="input-wrap"><span>AED</span><input name="price" type="number" min="1" step="1" value="2500000" required></span></label>
+            <div class="installment-labels"><span>Milestone</span><span>Share</span></div><div id="installments"></div>
+            <button type="button" id="add-installment" class="outline-button">+ Add installment</button>
+          </fieldset>
+          <p class="error" id="plan-error" role="alert"></p>
+        </form>
+        <div class="panel results" aria-live="polite" id="plan-results">
+          <div class="panel-heading"><h2>Schedule summary</h2><button class="text-button" id="export-plan">Export CSV</button></div>
+          <div class="hero-result"><span>Total scheduled</span><strong id="scheduledTotal">—</strong><span id="scheduledCaption">—</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Scheduled percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="plan-progress"><span></span></div>
+          <div class="detail"><h3>Installment breakdown</h3><dl id="plan-detail"></dl></div>
+        </div>
+      </div>
+    </section>
+    <footer class="footer"><p>All assumptions are editable examples, not verified official fees or financial advice. Confirm actual charges, terms and taxes with relevant parties.</p><span>DubaiPropKit · MIT license</span></footer>
+  </main>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

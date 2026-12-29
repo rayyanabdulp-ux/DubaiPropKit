@@ -1,0 +1,15 @@
+{
+  "name": "@dubaipropkit/core",
+  "version": "0.1.0",
+  "description": "Dependency-free, open-source property investment calculators for Dubai.",
+  "type": "module",
+  "exports": "./src/calculators.js",
+  "files": ["src/calculators.js", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "dev": "node scripts/serve.mjs"
+  },
+  "engines": {"node": ">=20"},
+  "license": "MIT",
+  "keywords": ["real-estate", "dubai", "roi", "mortgage", "off-plan", "property"]
+}
